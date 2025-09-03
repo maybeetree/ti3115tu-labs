@@ -58,12 +58,23 @@ digraph {
 	node [style=normal];
 	list [shape=rect];
 
+	list_id [label=< <u>ID</u> >];
+	list -> list_id;
+	list -> list_name;
+	list -> description;
+	list -> num_users_liked;
+
+	num_users_liked [style=dotted];
+
 	// Comments
 
 	node [style=normal];
 	comment [shape=rect];
 
 	comment -> text;
+	comment -> comment_id;
+
+	comment_id [label=< <u>ID</u> >];
 
 	//  Relationships
 
@@ -103,5 +114,10 @@ digraph {
 
 	comment_likes [shape=diamond, label="Users liked\ncomment"];
 	comment -> comment_likes -> user;
+
+	list_ranking [shape=diamond, label="List ranking"];
+	user -> list_ranking -> list [dir=both];
+	list_ranking -> list_ranking_num;
+	list_ranking_num [label="Rank"];
 
 }
