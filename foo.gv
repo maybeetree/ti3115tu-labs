@@ -1,0 +1,107 @@
+digraph {
+	// Movies
+
+	overlap=false;
+
+	movie [shape=rect];
+
+	movie_awards [peripheries=2];
+	//staff [peripheries=2];
+	titles [peripheries=2];
+	movie_id [label=< <u>ID</u> >];
+
+	movie -> titles;
+	movie -> movie_id;
+	//movie -> staff;
+	movie -> year;
+	movie -> budget;
+	movie -> movie_awards;
+
+	// Staff
+
+	staff [shape=rect];
+	node [shape=ellipse];
+	staff -> staff_id;
+	staff -> birthday;
+	staff -> name;
+	staff -> is_actor;
+	staff -> staff_awards;
+	node [style=dotted];
+	staff -> num_movies;
+	staff -> num_other_movies;
+
+	staff_awards [peripheries=2];
+	staff_id [label=< <u>ID</u> >];
+	num_movies [label="num_movies\nderived from relationship"];
+	num_other_movies [label="num_other_movies\nderived from relationship"];
+
+	// Users
+
+	node [style=normal];
+	user [shape=rect];
+	user -> user_id;
+	user -> username;
+	user -> password;
+	user -> email;
+	user -> gender;
+	user -> avatar;
+	user -> premium;
+	user -> lists_follow;
+	user -> lists_liked;
+	user -> lists_created;
+	user -> subscribed_newsl;
+
+	user_id [label=< <u>ID</u> >];
+
+	// Lists
+
+	node [style=normal];
+	list [shape=rect];
+
+	// Comments
+
+	node [style=normal];
+	comment [shape=rect];
+
+	comment -> text;
+
+	//  Relationships
+
+	node [style=normal];
+	staff_rel [shape=diamond, label="Staff of a movie"];
+	staff -> staff_rel -> movie [dir=both];
+
+	friend_rel [shape=diamond, label="is_friend"];
+	user -> friend_rel -> user [dir=both];
+
+	list_created_user [shape=diamond, label="list created\nby user"];
+	user -> list_created_user -> list [dir=both];
+
+	list_follow_user [shape=diamond, label="list followed\nby user"];
+	user -> list_follow_user -> list [dir=both];
+
+	list_like_user [shape=diamond, label="list liked\nby user"];
+	user -> list_like_user -> list [dir=both];
+
+	movie_in_list [shape=diamond, label="movie in list"];
+	movie -> movie_in_list -> list [dir=both];
+
+	fav_actor [shape=diamond, label="fav actor"];
+	staff -> fav_actor -> user [dir=both];
+
+	fav_movie [shape=diamond, label="fav movie"];
+	movie -> fav_movie -> user [dir=both];
+
+	comment_reply [shape=diamond, label="Reply"];
+	comment -> comment_reply -> comment;
+
+	comment_on_list [shape=diamond, label="Comment on list"];
+	comment -> comment_on_list -> list;
+
+	comment_author [shape=diamond, label="author of\ncomment"];
+	comment -> comment_author -> user;
+
+	comment_likes [shape=diamond, label="Users liked\ncomment"];
+	comment -> comment_likes -> user;
+
+}
